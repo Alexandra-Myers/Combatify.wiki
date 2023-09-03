@@ -15,7 +15,8 @@ The JSON format for this config is as the following:
       "speed": 3,
       "reach": 3,
       "charged_reach": 1,
-      "stack_size": 1
+      "stack_size": 1,
+      "weapon_type": "axe"
     }
   ]
 }
@@ -28,6 +29,7 @@ The JSON Objects in the array include the following:
 3. `speed`: Defines the total attack speed of the item
 4. `reach`: Defines the fast hit reach of the item
 5. `charged_reach`: Defines the reach gained in a charged hit (200% charge)
+6. `weapon_type`: Defines the WeaponType used by the item, as of yet only ones which exist by default can be used
 
 ## Default Config
 
@@ -46,6 +48,9 @@ The JSON Objects in the array include the following:
       "name": "minecraft:potion",
       "stack_size": 16
     }
+  ],
+  "weapon_types": [
+      
   ]
 }
 ```
