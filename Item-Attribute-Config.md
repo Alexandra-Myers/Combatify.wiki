@@ -18,6 +18,15 @@ The JSON format for this config is as the following:
       "stack_size": 1,
       "weapon_type": "axe"
     }
+  ],
+  "weapon_types": [
+    {
+      "name": "sword",
+      "damage_offset": 3,
+      "speed": 3.5,
+      "reach": 4,
+      "charged_reach": 0.5
+    }
   ]
 }
 ```
