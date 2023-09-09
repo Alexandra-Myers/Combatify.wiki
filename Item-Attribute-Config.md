@@ -44,7 +44,7 @@ The JSON Array `items` is required, but it can be empty.
 The JSON Objects in the array include the following elements:
 1. `name`: Required for a valid config option, cannot be `minecraft:air` but can be any other value so long as it is a valid resource location for an item (including modded items) 
    * This is the only required element for the config to work
-   * Can be a JSON Array containing the names of multiple items, for these items all of the changes made here will apply ex. making 10 items all have a weapon type of sword
+   * Can be a JSON Array containing the names of multiple items, for these items all of the changes made here will apply. Example: making 10 items all have a weapon type of sword
 2. `damage`: Defines the total attack damage dealt by the item
 3. `speed`: Defines the total attack speed of the item
 4. `reach`: Defines the fast hit reach of the item
