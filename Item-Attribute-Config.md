@@ -19,7 +19,9 @@ The JSON format for this config is as the following:
       "cooldown": 2,
       "cooldown_after": true,
       "weapon_type": "axe",
-      "blocking_type": "sword"
+      "blocking_type": "sword",
+      "damage_protection": 65,
+      "block_knockback_resistance": 0.1
     },
     {
       "name": [
@@ -36,7 +38,22 @@ The JSON format for this config is as the following:
       "speed": 3.5,
       "reach": 4,
       "charged_reach": 0.5
-      "tierable": true
+      "tierable": true,
+      "blocking_type": "foo"
+    }
+  ],
+  "blocking_types" [
+    {
+      "name": "foo",
+      "class": "net.atlas.combatify.util.TestBlockingType",
+      "require_full_charge": false,
+      "is_tool": true,
+      "is_percentage": false,
+      "can_block_hit": false,
+      "can_crouch_block": true,
+      "can_be_disabled": false,
+      "default_kb_mechanics": false,
+      "requires_sword_blocking": false
     }
   ]
 }
@@ -46,32 +63,52 @@ The JSON format for this config is as the following:
 
 The JSON Array `items` is required, but it can be empty.
 The JSON Objects in the array include the following elements:
-1. `name`: Required for a valid config option, cannot be `minecraft:air` but can be any other value so long as it is a valid resource location for an item (including modded items) 
-   * This is the only required element for the config to work
-   * Can be a JSON Array containing the names of multiple items, for these items all of the changes made here will apply. Example: making 10 items all have a weapon type of sword
-2. `damage`: Defines the total attack damage dealt by the item
-3. `speed`: Defines the total attack speed of the item
-4. `reach`: Defines the fast hit reach of the item
-5. `charged_reach`: Defines the reach gained in a charged hit (200% charge)
-6. `weapon_type`: Defines the WeaponType used by the item, as of yet only ones which exist by default can be used (Not case-sensitive, can be SWORD, LONGSWORD, AXE, PICKAXE, HOE, SHOVEL, KNIFE, or TRIDENT)
-7. `blocking_type`: Defines the BlockingType used by the item, as of yet only ones which exist by default can be used (Can be sword, shield, or new_shield)
-8. `cooldown`: Defines the cooldown of the item, will apply no matter what
-   * Cannot be used on its own
-9. `cooldown_after`: Defines whether the cooldown will apply upon item use or after the item is released,
-   * Required if `cooldown` was modified, unused if cooldown is not applied
+1. `name`: Required for a valid config option, cannot be `minecraft:air` but can be any other value so long as it is a valid resource location for an item. (including modded items) 
+   * This is the only required element for the config to work.
+   * Can be a JSON Array containing the names of multiple items, for these items all of the changes made here will apply. Example: making 10 items all have a weapon type of sword.
+2. `damage`: Defines the total attack damage dealt by the item.
+3. `speed`: Defines the total attack speed of the item.
+4. `reach`: Defines the fast hit reach of the item.
+5. `charged_reach`: Defines the reach gained in a charged hit. (200% charge)
+6. `weapon_type`: Defines the Weapon Type used by the item, as of yet only ones which exist by default can be used. (Not case-sensitive, can be SWORD, LONGSWORD, AXE, PICKAXE, HOE, SHOVEL, KNIFE, or TRIDENT)
+7. `blocking_type`: Defines the Blocking Type used by the item. Must already be registered. (Blocking Types added through config will be registered at this point)
+8. `cooldown`: Defines the cooldown of the item, will apply no matter what.
+   * Cannot be used on its own.
+9. `cooldown_after`: Defines whether the cooldown will apply upon item use or after the item is released.
+   * Required if `cooldown` was modified, unused if cooldown is not applied.
+10. `damage_protection`: Defines the damage protection of an item provided it can defend from attacks. Will be in a percentage if the Blocking Type is a percentage, otherwise is an absolute value.
+11. `block_knockback_resistance`: Defines the knockback resistance of an item provided it can defend from attacks. Must be between 0 and 1.
  
 ### Weapon Types
 
 The JSON Array `weapon_types` is required, but it can be empty.
 The JSON Objects in the array include the following elements:
-1. `name`: Identifies what weapon type is being customized, can be the name of any valid WeaponType (Not case-sensitive, can be SWORD, LONGSWORD, AXE, PICKAXE, HOE, SHOVEL, KNIFE, or TRIDENT)
-   * This is the required for the config to work
-2. `damage_offset`: The offset of damage which this weapon will deal, added onto the damage bonus from the item's tier (if applicable)
-3. `speed`: Attack Speed of all weapons of this type
-4. `reach`: Attack Reach of all weapons of this type
-5. `charged_reach`: Charged Reach Bonus for all weapons of this type
-6. `tierable`: Defines whether or not `damage_offset` has a tier apply
-   * This is the required for the config to work
+1. `name`: Identifies what weapon type is being customized, can be the name of any valid Weapon Type. (Not case-sensitive, can be SWORD, LONGSWORD, AXE, PICKAXE, HOE, SHOVEL, KNIFE, or TRIDENT)
+   * This is the required for the config to work.
+2. `damage_offset`: The offset of damage which this weapon will deal, added onto the damage bonus from the item's tier. (if applicable)
+3. `speed`: Attack Speed of all weapons of this type.
+4. `reach`: Attack Reach of all weapons of this type.
+5. `charged_reach`: Charged Reach Bonus for all weapons of this type.
+6. `tierable`: Defines whether or not `damage_offset` has a tier apply.
+   * This is the required for the config to work.
+7. `blocking_type`: Defines the Blocking Type to apply to weapons of this Weapon Type. Must already be registered. (Blocking Types added through config will be registered at this point)
+
+### Blocking Types
+
+The JSON Array `blocking_types` is required, but it can be empty.
+The JSON Objects in the array include the following elements:
+1. `name`: Identifies what blocking type is being added / edited. CANNOT BE "empty" OR "blank". (Not case-sensitive)
+   * This is the required for the config to work.
+2. `class`: The binary name of the class this Blocking Type inherits the function of. Must extend BlockingType but the functionality is yours to choose.
+   * This is required if you are adding a Blocking Type that does not already exist.
+3. `require_full_charge`: Whether this Blocking Type will require a charge if the config for that is enabled.
+4. `is_tool`: Whether this Blocking Type will be considered a tool. Triggers the sword blocking animation and affects opponent knockback.
+5. `is_percentage`: Whether this Blocking Type will show its protection as a percentage.
+6. `can_block_hit`: Whether this Blocking Type can attack blocks while guarding.
+7. `can_crouch_block`: Whether this Blocking Type will let you crouch-block.
+8. `can_be_disabled`: Whether this Blocking Type can be disabled.
+8. `default_kb_mechanics`: Whether this Blocking Type will have the standard Knockback Resistance functionality (adding it onto the base Knockback Resistance) or will instead only apply if the Knockback Resistance granted is greater than the Knockback Resistance you have already.
+8. `requires_sword_blocking`: Whether this Blocking Type will require Sword Blocking to be enabled to show its stats.
 
 ## Default Config
 
@@ -93,6 +130,9 @@ The JSON Objects in the array include the following elements:
     }
   ],
   "weapon_types": [
+
+  ],
+  "blocking_types": [
 
   ]
 }
