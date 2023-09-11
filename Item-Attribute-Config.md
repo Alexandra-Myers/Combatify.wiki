@@ -42,7 +42,7 @@ The JSON format for this config is as the following:
       "blocking_type": "foo"
     }
   ],
-  "blocking_types" [
+  "blocking_types": [
     {
       "name": "foo",
       "class": "net.atlas.combatify.util.TestBlockingType",
