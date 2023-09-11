@@ -16,7 +16,10 @@ The JSON format for this config is as the following:
       "reach": 3,
       "charged_reach": 1,
       "stack_size": 1,
-      "weapon_type": "axe"
+      "cooldown": 2,
+      "cooldown_after": true,
+      "weapon_type": "axe",
+      "blocking_type": "sword"
     },
     {
       "name": [
@@ -33,6 +36,7 @@ The JSON format for this config is as the following:
       "speed": 3.5,
       "reach": 4,
       "charged_reach": 0.5
+      "tierable": true
     }
   ]
 }
@@ -50,17 +54,24 @@ The JSON Objects in the array include the following elements:
 4. `reach`: Defines the fast hit reach of the item
 5. `charged_reach`: Defines the reach gained in a charged hit (200% charge)
 6. `weapon_type`: Defines the WeaponType used by the item, as of yet only ones which exist by default can be used (Not case-sensitive, can be SWORD, LONGSWORD, AXE, PICKAXE, HOE, SHOVEL, KNIFE, or TRIDENT)
-
+7. `blocking_type`: Defines the BlockingType used by the item, as of yet only ones which exist by default can be used (Can be sword, shield, or new_shield)
+8. `cooldown`: Defines the cooldown of the item, will apply no matter what
+   * Cannot be used on its own
+9. `cooldown_after`: Defines whether the cooldown will apply upon item use or after the item is released,
+   * Required if `cooldown` was modified, unused if cooldown is not applied
+ 
 ### Weapon Types
 
 The JSON Array `weapon_types` is required, but it can be empty.
 The JSON Objects in the array include the following elements:
-1. `name`: Required for a valid config, identifies what weapon type is being customized, can be the name of any valid WeaponType (Not case-sensitive, can be SWORD, LONGSWORD, AXE, PICKAXE, HOE, SHOVEL, KNIFE, or TRIDENT)
-   * This is the only required element for the config to work
+1. `name`: Identifies what weapon type is being customized, can be the name of any valid WeaponType (Not case-sensitive, can be SWORD, LONGSWORD, AXE, PICKAXE, HOE, SHOVEL, KNIFE, or TRIDENT)
+   * This is the required for the config to work
 2. `damage_offset`: The offset of damage which this weapon will deal, added onto the damage bonus from the item's tier (if applicable)
 3. `speed`: Attack Speed of all weapons of this type
 4. `reach`: Attack Reach of all weapons of this type
 5. `charged_reach`: Charged Reach Bonus for all weapons of this type
+6. `tierable`: Defines whether or not `damage_offset` has a tier apply
+   * This is the required for the config to work
 
 ## Default Config
 
@@ -68,12 +79,13 @@ The JSON Objects in the array include the following elements:
 {
   "items": [
     {
-      "name": "minecraft:snowball",
-      "stack_size": 64
-    },
-    {
-      "name": "minecraft:egg",
-      "stack_size": 64
+      "name": [
+        "minecraft:snowball",
+        "minecraft:egg"
+      ],
+      "stack_size": 64,
+      "cooldown": 4,
+      "cooldown_after": false
     },
     {
       "name": "minecraft:potion",
@@ -81,7 +93,7 @@ The JSON Objects in the array include the following elements:
     }
   ],
   "weapon_types": [
-      
+
   ]
 }
 ```
