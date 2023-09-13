@@ -21,7 +21,8 @@ The JSON format for this config is as the following:
       "weapon_type": "axe",
       "blocking_type": "sword",
       "damage_protection": 65,
-      "block_knockback_resistance": 0.1
+      "block_knockback_resistance": 0.1,
+      "enchant_level": 20
     },
     {
       "name": [
@@ -78,6 +79,7 @@ The JSON Objects in the array include the following elements:
    * Required if `cooldown` was modified, unused if cooldown is not applied.
 10. `damage_protection`: Defines the damage protection of an item provided it can defend from attacks. Will be in a percentage if the Blocking Type is a percentage, otherwise is an absolute value.
 11. `block_knockback_resistance`: Defines the knockback resistance of an item provided it can defend from attacks. Must be between 0 and 1.
+12. `enchant_level`: Defines the power with which an item can be enchanted. For example, Netherite items have 15, while Gold has 25.
  
 ### Weapon Types
 
