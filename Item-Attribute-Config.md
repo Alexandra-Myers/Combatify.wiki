@@ -22,7 +22,9 @@ The JSON format for this config is as the following:
       "blocking_type": "sword",
       "damage_protection": 65,
       "block_knockback_resistance": 0.1,
-      "enchant_level": 20
+      "enchantment_level": 20,
+      "is_enchantable": true,
+      "has_sword_enchants": true
     },
     {
       "name": [
@@ -40,7 +42,8 @@ The JSON format for this config is as the following:
       "reach": 4,
       "charged_reach": 0.5
       "tierable": true,
-      "blocking_type": "foo"
+      "blocking_type": "foo",
+      "has_sword_enchants": false
     }
   ],
   "blocking_types": [
@@ -79,7 +82,9 @@ The JSON Objects in the array include the following elements:
    * Required if `cooldown` was modified, unused if cooldown is not applied.
 10. `damage_protection`: Defines the damage protection of an item provided it can defend from attacks. Will be in a percentage if the Blocking Type is a percentage, otherwise is an absolute value.
 11. `block_knockback_resistance`: Defines the knockback resistance of an item provided it can defend from attacks. Must be between 0 and 1.
-12. `enchant_level`: Defines the power with which an item can be enchanted. For example, Netherite items have 15, while Gold has 25.
+12. `enchantment_level`: Defines the power with which an item can be enchanted. For example, Netherite items have 15, while Gold has 25.
+13. `is_enchantable`: Defines if the item can be enchanted. If enchantment_level is not set and the item does not already have an enchantment level, the default enchantment level is 14.
+14. `has_sword_enchants`: Allows for an item to be enchanted with every sword enchantment if true.
  
 ### Weapon Types
 
@@ -94,6 +99,7 @@ The JSON Objects in the array include the following elements:
 6. `tierable`: Defines whether or not `damage_offset` has a tier apply.
    * This is the required for the config to work.
 7. `blocking_type`: Defines the Blocking Type to apply to weapons of this Weapon Type. Must already be registered. (Blocking Types added through config will be registered at this point)
+8. `has_sword_enchants`: Allows for every item of this Weapon Type to be enchanted with every sword enchantment if true.
 
 ### Blocking Types
 
@@ -122,9 +128,12 @@ The JSON Objects in the array include the following elements:
         "minecraft:snowball",
         "minecraft:egg"
       ],
-      "stack_size": 64,
       "cooldown": 4,
       "cooldown_after": false
+    },
+    {
+      "name": "minecraft:snowball",
+      "stack_size": 64
     },
     {
       "name": "minecraft:potion",
@@ -141,3 +150,40 @@ The JSON Objects in the array include the following elements:
 ```
 This is the default config, as it will be when you first launch the mod.
 * This can be modified if you want to, but ideally configurations should keep these as is.
+
+## Recommended Configs
+
+These are configs which I suggest using for casual players, but due to the nature of this config being very versatile, no one config will be perfect for everyone, and these are simply as a basis for changes I recommend using. Feel free to mix and match as you like.
+```json
+{
+  "items": [
+    {
+      "name": [
+        "minecraft:snowball",
+        "minecraft:egg"
+      ],
+      "cooldown": 4,
+      "cooldown_after": false
+    },
+    {
+      "name": "minecraft:snowball",
+      "stack_size": 64
+    },
+    {
+      "name": "minecraft:potion",
+      "stack_size": 16
+    }
+  ],
+  "weapon_types": [
+    {
+      "name": "hoe",
+      "tierable": true,
+      "has_sword_enchants": true
+    }
+  ],
+  "blocking_types": [
+
+  ]
+}
+```
+This particular config simply adds sword enchantments to the hoe. Nothing else. This is something which befits the hoe's nature as a weapon in this combat system, and matches the same being true for the axe by default.
