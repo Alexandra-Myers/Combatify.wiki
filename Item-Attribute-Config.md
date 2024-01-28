@@ -24,7 +24,9 @@ The JSON format for this config is as the following:
       "block_knockback_resistance": 0.1,
       "enchantment_level": 20,
       "is_enchantable": true,
-      "has_sword_enchants": true
+      "has_sword_enchants": true,
+      "use_duration": 100,
+      "armor_piercing":0.6
     },
     {
       "name": [
@@ -43,7 +45,8 @@ The JSON format for this config is as the following:
       "charged_reach": 0.5
       "tierable": true,
       "blocking_type": "foo",
-      "has_sword_enchants": false
+      "has_sword_enchants": false,
+      "armor_piercing": 0.1
     }
   ],
   "blocking_types": [
@@ -85,6 +88,8 @@ The JSON Objects in the array include the following elements:
 12. `enchantment_level`: Defines the power with which an item can be enchanted. For example, Netherite items have 15, while Gold has 25.
 13. `is_enchantable`: Defines if the item can be enchanted. If enchantment_level is not set and the item does not already have an enchantment level, the default enchantment level is 14.
 14. `has_sword_enchants`: Allows for an item to be enchanted with every sword enchantment if true.
+15. `use_duration`: Defines the use duration of an item, or for how many ticks it can be used.
+16. `armor_piercing`: Defines the percentage, as a decimal, of which an item will pierce through armour.
  
 ### Weapon Types
 
@@ -100,6 +105,7 @@ The JSON Objects in the array include the following elements:
    * This is the required for the config to work.
 7. `blocking_type`: Defines the Blocking Type to apply to weapons of this Weapon Type. Must already be registered. (Blocking Types added through config will be registered at this point)
 8. `has_sword_enchants`: Allows for every item of this Weapon Type to be enchanted with every sword enchantment if true.
+9. `armor_piercing`: Defines the percentage, as a decimal, of which items of this type will pierce through armour.
 
 ### Blocking Types
 
@@ -136,6 +142,20 @@ The JSON Objects in the array include the following elements:
       "stack_size": 64
     },
     {
+      "name": [
+        "minecraft:mushroom_stew",
+        "minecraft:rabbit_stew",
+        "minecraft:beetroot_soup",
+        "minecraft:suspicious_stew",
+        "minecraft:potion",
+        "minecraft:splash_potion",
+        "minecraft:lingering_potion",
+        "minecraft:milk_bucket",
+        "minecraft:honey_bottle"
+      ],
+      "use_duration": 20
+    },
+    {
       "name": "minecraft:potion",
       "stack_size": 16
     }
@@ -168,6 +188,20 @@ These are configs which I suggest using for casual players, but due to the natur
     {
       "name": "minecraft:snowball",
       "stack_size": 64
+    },
+    {
+      "name": [
+        "minecraft:mushroom_stew",
+        "minecraft:rabbit_stew",
+        "minecraft:beetroot_soup",
+        "minecraft:suspicious_stew",
+        "minecraft:potion",
+        "minecraft:splash_potion",
+        "minecraft:lingering_potion",
+        "minecraft:milk_bucket",
+        "minecraft:honey_bottle"
+      ],
+      "use_duration": 20
     },
     {
       "name": "minecraft:potion",
