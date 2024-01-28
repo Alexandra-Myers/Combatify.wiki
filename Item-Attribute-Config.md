@@ -26,7 +26,7 @@ The JSON format for this config is as the following:
       "is_enchantable": true,
       "has_sword_enchants": true,
       "use_duration": 100,
-      "armor_piercing":0.6
+      "armor_piercing": 0.6
     },
     {
       "name": [
