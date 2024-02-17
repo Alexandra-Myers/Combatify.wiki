@@ -26,7 +26,8 @@ The JSON format for this config is as the following:
       "is_enchantable": true,
       "has_sword_enchants": true,
       "use_duration": 100,
-      "armor_piercing": 0.6
+      "armor_piercing": 0.6,
+      "can_sweep": true
     },
     {
       "name": [
@@ -46,7 +47,8 @@ The JSON format for this config is as the following:
       "tierable": true,
       "blocking_type": "foo",
       "has_sword_enchants": false,
-      "armor_piercing": 0.1
+      "armor_piercing": 0.1,
+      "can_sweep": false
     }
   ],
   "blocking_types": [
@@ -90,6 +92,7 @@ The JSON Objects in the array include the following elements:
 14. `has_sword_enchants`: Allows for an item to be enchanted with every sword enchantment if true.
 15. `use_duration`: Defines the use duration of an item, or for how many ticks it can be used.
 16. `armor_piercing`: Defines the percentage, as a decimal, of which an item will pierce through armour.
+17. `can_sweep`: Defines whether or not an item can sweep without needing Sweeping Edge. Only applies if sweepWithSweeping is disabled or vanillaSweep is enabled.
  
 ### Weapon Types
 
@@ -106,6 +109,7 @@ The JSON Objects in the array include the following elements:
 7. `blocking_type`: Defines the Blocking Type to apply to weapons of this Weapon Type. Must already be registered. (Blocking Types added through config will be registered at this point)
 8. `has_sword_enchants`: Allows for every item of this Weapon Type to be enchanted with every sword enchantment if true.
 9. `armor_piercing`: Defines the percentage, as a decimal, of which items of this type will pierce through armour.
+10. `can_sweep`: Defines whether or not items belonging to this weapon type can sweep without needing Sweeping Edge. Only applies if sweepWithSweeping is disabled or vanillaSweep is enabled.
 
 ### Blocking Types
 
@@ -123,6 +127,7 @@ The JSON Objects in the array include the following elements:
 8. `can_be_disabled`: Whether this Blocking Type can be disabled.
 8. `default_kb_mechanics`: Whether this Blocking Type will have the standard Knockback Resistance functionality (adding it onto the base Knockback Resistance) or will instead only apply if the Knockback Resistance granted is greater than the Knockback Resistance you have already.
 8. `requires_sword_blocking`: Whether this Blocking Type will require Sword Blocking to be enabled to show its stats.
+9. `has_shield_delay`: Whether this Blocking Type will have shield delay if it is above 0
 
 ## Default Config
 
