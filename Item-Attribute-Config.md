@@ -92,7 +92,7 @@ The JSON Objects in the array include the following elements:
 14. `has_sword_enchants`: Allows for an item to be enchanted with every sword enchantment if true.
 15. `use_duration`: Defines the use duration of an item, or for how many ticks it can be used.
 16. `armor_piercing`: Defines the percentage, as a decimal, of which an item will pierce through armour.
-17. `can_sweep`: Defines whether or not an item can sweep without needing Sweeping Edge. Only applies if sweepWithSweeping is disabled or vanillaSweep is enabled.
+17. `can_sweep`: Defines whether or not an item can sweep without needing Sweeping Edge.
  
 ### Weapon Types
 
