@@ -163,7 +163,7 @@ The JSON Array `tiers` is required, but it can be empty.
 The JSON Objects in the array include the following elements:
 1. `name`: Identifies what tier is being added. (Not case-sensitive)
    * This is the required for the config to work.
-2. `base_tier: Identifies the tier this is based on. Can either be a tier defined prior in the config to this one, or a vanilla one (`wood`, `stone`, `gold`, `iron`, `diamond`, or `netherite`).
+2. `base_tier`: Identifies the tier this is based on. Can either be a tier defined prior in the config to this one, or a vanilla one (`wood`, `stone`, `gold`, `iron`, `diamond`, or `netherite`).
    * This is the required for the config to work.
 3. `uses`: The durability of items belonging to this tier.
 4. `mining_speed`: The speed at which items of this tier mine.
