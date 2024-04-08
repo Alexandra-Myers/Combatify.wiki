@@ -138,9 +138,9 @@ The JSON Objects in the array include the following elements:
 16. `armor_piercing`: Defines the percentage, as a decimal, of which an item will pierce through armour.
 17. `can_sweep`: Defines whether or not an item can sweep without needing Sweeping Edge.
 18. `sword_enchants_from_enchanting`: Defines whether or not an item can gain sword enchants through enchanting.
-19. `durability`: Defines the durability of an item. Can be represented as an integer or as a JSON Object formatted on the [Armour Object Format](https://github.com/Alexandra-Myers/Combatify/wiki/Item-Attribute-Config/_edit#armour-object-format).
+19. `durability`: Defines the durability of an item. Can be represented as an integer or as a JSON Object formatted on the [Armour Object Format](https://github.com/Alexandra-Myers/Combatify/wiki/Item-Attribute-Config#armour-object-format).
 20. `tier`: Defines the tier of an item. Can be either one which exists in vanilla (`wood`, `stone`, `gold`, `iron`, `diamond`, or `netherite`) or one added via the items config itself.
-21. `armor`: Defines the armor value of an item. Can be represented as an integer or as a JSON Object formatted on the [Armour Object Format](https://github.com/Alexandra-Myers/Combatify/wiki/Item-Attribute-Config/_edit#armour-object-format).
+21. `armor`: Defines the armor value of an item. Can be represented as an integer or as a JSON Object formatted on the [Armour Object Format](https://github.com/Alexandra-Myers/Combatify/wiki/Item-Attribute-Config#armour-object-format).
 22. `armor_toughness`: Defines the armor toughness of an item.
 23. `armor_knockback_resistance`: Defines the knockback resistance of an item. Must be between 0 and 1.
 24. `repair_ingredient`: Defines the repair ingredient for an item. Cannot be `minecraft:air` but can be any other value so long as it is a valid resource location for an item.
