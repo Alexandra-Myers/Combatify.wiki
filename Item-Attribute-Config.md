@@ -256,7 +256,8 @@ The format of this is a string which expresses an equation using several operati
         "minecraft:splash_potion",
         "minecraft:lingering_potion",
         "minecraft:milk_bucket",
-        "minecraft:honey_bottle"
+        "minecraft:honey_bottle",
+        "minecraft:ominous_bottle"
       ],
       "use_duration": 20
     },
@@ -307,7 +308,8 @@ These are configs which I suggest using for casual players, but due to the natur
         "minecraft:splash_potion",
         "minecraft:lingering_potion",
         "minecraft:milk_bucket",
-        "minecraft:honey_bottle"
+        "minecraft:honey_bottle",
+        "minecraft:ominous_bottle"
       ],
       "use_duration": 20
     },
@@ -357,7 +359,8 @@ This particular config simply adds sword enchantments to the hoe. Nothing else. 
         "minecraft:splash_potion",
         "minecraft:lingering_potion",
         "minecraft:milk_bucket",
-        "minecraft:honey_bottle"
+        "minecraft:honey_bottle",
+        "minecraft:ominous_bottle"
       ],
       "use_duration": 20
     },
@@ -457,7 +460,8 @@ This particular config gives golden tools a better tier which is balanced around
         "minecraft:splash_potion",
         "minecraft:lingering_potion",
         "minecraft:milk_bucket",
-        "minecraft:honey_bottle"
+        "minecraft:honey_bottle",
+        "minecraft:ominous_bottle"
       ],
       "use_duration": 20
     },
