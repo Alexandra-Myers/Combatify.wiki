@@ -135,25 +135,25 @@ The JSON Objects in the array include the following elements:
 13. `is_enchantable`: Defines if the item can be enchanted. If enchantment_level is not set and the item does not already have an enchantment level, the default enchantment level is 14.
 14. `has_sword_enchants`: Allows for an item to be enchanted with every sword enchantment if true.
 15. `use_duration`: Defines the use duration of an item, or for how many ticks it can be used.
-16. `armor_piercing`: Defines the percentage, as a decimal, of which an item will pierce through armour.
+16. `armor_piercing`: Defines the percentage, as a decimal, of which an item will pierce through armor.
 17. `can_sweep`: Defines whether or not an item can sweep without needing Sweeping Edge.
 18. `sword_enchants_from_enchanting`: Defines whether or not an item can gain sword enchants through enchanting.
-19. `durability`: Defines the durability of an item. Can be represented as an integer or as a JSON Object formatted on the [Armour Object Format](https://github.com/Alexandra-Myers/Combatify/wiki/Item-Attribute-Config#armour-object-format).
+19. `durability`: Defines the durability of an item. Can be represented as an integer or as a JSON Object formatted on the [Armor Object Format](https://github.com/Alexandra-Myers/Combatify/wiki/Item-Attribute-Config#armor-object-format).
 20. `tier`: Defines the tier of an item. Can be either one which exists in vanilla (`wood`, `stone`, `gold`, `iron`, `diamond`, or `netherite`) or one added via the items config itself.
-21. `armor`: Defines the armor value of an item. Can be represented as an integer or as a JSON Object formatted on the [Armour Object Format](https://github.com/Alexandra-Myers/Combatify/wiki/Item-Attribute-Config#armour-object-format).
+21. `armor`: Defines the armor value of an item. Can be represented as an integer or as a JSON Object formatted on the [Armor Object Format](https://github.com/Alexandra-Myers/Combatify/wiki/Item-Attribute-Config#armor-object-format).
 22. `armor_toughness`: Defines the armor toughness of an item.
 23. `armor_knockback_resistance`: Defines the knockback resistance of an item. Must be between 0 and 1.
 24. `repair_ingredient`: Defines the repair ingredient for an item. Cannot be `minecraft:air` but can be any other value so long as it is a valid resource location for an item.
 
-#### Armour Object Format
+#### Armor Object Format
 
 In objects which use this format, this is how it is used:
-1. `helmet`: Armour items which represent the type `helmet` will choose what this is set to over other options
-2. `chestplate`: Armour items which represent the type `chestplate` will choose what this is set to over other options
-3. `leggings`: Armour items which represent the type `leggings` will choose what this is set to over other options
-4. `boots`: Armour items which represent the type `boots` will choose what this is set to over other options
-5. `body`: Armour items which represent the type `body` will choose what this is set to over other options
-6. `any`: Chosen for any item which is not armour already.
+1. `helmet`: Armor items which represent the type `helmet` will choose what this is set to over other options
+2. `chestplate`: Armor items which represent the type `chestplate` will choose what this is set to over other options
+3. `leggings`: Armor items which represent the type `leggings` will choose what this is set to over other options
+4. `boots`: Armor items which represent the type `boots` will choose what this is set to over other options
+5. `body`: Armor items which represent the type `body` will choose what this is set to over other options
+6. `any`: Chosen for any item which is not armor already.
  
 ### Weapon Types
 
@@ -169,7 +169,7 @@ The JSON Objects in the array include the following elements:
    * This is the required for the config to work.
 7. `blocking_type`: Defines the Blocking Type to apply to weapons of this Weapon Type. Must already be registered. (Blocking Types added through config will be registered at this point)
 8. `has_sword_enchants`: Allows for every item of this Weapon Type to be enchanted with every sword enchantment if true.
-9. `armor_piercing`: Defines the percentage, as a decimal, of which items of this type will pierce through armour.
+9. `armor_piercing`: Defines the percentage, as a decimal, of which items of this type will pierce through armor.
 10. `can_sweep`: Defines whether or not items belonging to this weapon type can sweep without needing Sweeping Edge.
 11. `sword_enchants_from_enchanting`: Defines whether or not items belonging to this weapon type can gain sword enchants through enchanting.
 
@@ -205,14 +205,14 @@ The JSON Objects in the array include the following elements:
 7. `enchant_level`: Defines the power with which an item of this tier can be enchanted.
 8. `repair_ingredient`: Defines the repair item for items of this tier.
 
-### Armour Calculations
+### Armor Calculations
 
 The JSON Element `armor_calculation` is NOT required, and shouldn't be set if not used.
-This is split into two formulas, the armour formula, which represents `a(D,P,T)` inside of the formula `D(1 - a(D,P,T))` and is adjusted for the effect of Breach accordingly, and the enchantment formula, which represents `e(D,E)` inside of the formula `D * e(D,E)`.
-The armour formula has the following parameters:
+This is split into two formulas, the armor formula, which represents `a(D,P,T)` inside of the formula `D(1 - a(D,P,T))` and is adjusted for the effect of Breach accordingly, and the enchantment formula, which represents `e(D,E)` inside of the formula `D * e(D,E)`.
+The armor formula has the following parameters:
 1. `D`: The amount of damage which was dealt.
-2. `P`: The amount of armour the entity has.
-3. `T`: The amount of armour toughness the entity has.
+2. `P`: The amount of armor the entity has.
+3. `T`: The amount of armor toughness the entity has.
 
 The enchant formula has the following parameters:
 1. `D`: The amount of damage which was dealt.
@@ -226,8 +226,8 @@ The format of this is a string which expresses an equation using several operati
 5. `div[x/y]`: Divides the left number by the right number.
 6. `add{x+y}`: Adds the left and the right numbers.
 7. `sub{x-y}`: Subtracts the right number from the left number.
-8. `enchant:`: Denotates the end of the armour formula and beginning of the enchant formula.
-    * Everything done before this represents the armour formula. Everything done after this represents the enchantment formula.
+8. `enchant:`: Denotates the end of the armor formula and beginning of the enchant formula.
+    * Everything done before this represents the armor formula. Everything done after this represents the enchantment formula.
 
 ## Default Config
 
@@ -434,7 +434,7 @@ This particular config simply adds sword enchantments to the hoe. Nothing else. 
   ]
 }
 ```
-This particular config gives golden tools a better tier which is balanced around being an alternative to Diamond which is better in some ways and worse in others, as well as giving golden and iron armour better stats.
+This particular config gives golden tools a better tier which is balanced around being an alternative to Diamond which is better in some ways and worse in others, as well as giving golden and iron armor better stats.
 ```json
 {
   "items": [
@@ -482,4 +482,4 @@ This particular config gives golden tools a better tier which is balanced around
   "armor_calculation": "div[min(P,max(div[P/5],mul[P*sub{1-div[mul[2*D]/add{mul[7*T]+max(mul[4*P],30)}]}]))/min(mul[25*max(div[P/20],1)],add{add{P+div[P/8]}+2.5})]enchant:pow<0.945^E>"
 }
 ```
-This config simply adds new armour calculations I made myself, which balance out lower tiers by making them better than they were before while making higher tiers worse than they were before.
+This config simply adds new armor calculations I made myself, which balance out lower tiers by making them better than they were before while making higher tiers worse than they were before.
