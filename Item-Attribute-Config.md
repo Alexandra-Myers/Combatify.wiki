@@ -33,7 +33,8 @@ The JSON format for this config is as the following:
       "tier": "wood",
       "armor": 8,
       "armor_toughness": 1,
-      "armor_knockback_resistance": 0.05
+      "armor_knockback_resistance": 0.05,
+      "tool_tag": "#foo:bar"
     },
     {
       "name": [
@@ -133,17 +134,18 @@ The JSON Objects in the array include the following elements:
 11. `block_knockback_resistance`: Defines the knockback resistance of an item provided it can defend from attacks. Must be between 0 and 1.
 12. `enchantment_level`: Defines the power with which an item can be enchanted. For example, Netherite items have 15, while Gold has 22.
 13. `is_enchantable`: Defines if the item can be enchanted. If enchantment_level is not set and the item does not already have an enchantment level, the default enchantment level is 14.
-14. `has_sword_enchants`: Allows for an item to be enchanted with every sword enchantment if true.
+14. `has_sword_enchants`: Allows for an item to be enchanted with every sword enchantment if true. ***NOTE: Removed in 1.21***
 15. `use_duration`: Defines the use duration of an item, or for how many ticks it can be used.
 16. `armor_piercing`: Defines the percentage, as a decimal, of which an item will pierce through armor.
 17. `can_sweep`: Defines whether or not an item can sweep without needing Sweeping Edge.
-18. `sword_enchants_from_enchanting`: Defines whether or not an item can gain sword enchants through enchanting.
+18. `sword_enchants_from_enchanting`: Defines whether or not an item can gain sword enchants through enchanting. ***NOTE: Removed in 1.21***
 19. `durability`: Defines the durability of an item. Can be represented as an integer or as a JSON Object formatted on the [Armor Object Format](https://github.com/Alexandra-Myers/Combatify/wiki/Item-Attribute-Config#armor-object-format).
 20. `tier`: Defines the tier of an item. Can be either one which exists in vanilla (`wood`, `stone`, `gold`, `iron`, `diamond`, or `netherite`) or one added via the items config itself.
 21. `armor`: Defines the armor value of an item. Can be represented as an integer or as a JSON Object formatted on the [Armor Object Format](https://github.com/Alexandra-Myers/Combatify/wiki/Item-Attribute-Config#armor-object-format).
 22. `armor_toughness`: Defines the armor toughness of an item.
 23. `armor_knockback_resistance`: Defines the knockback resistance of an item. Must be between 0 and 1.
 24. `repair_ingredient`: Defines the repair ingredient for an item. Cannot be `minecraft:air` but can be any other value so long as it is a valid resource location for an item.
+25. `tool_tag`: Defines the tag used for what a tool can mine.
 
 #### Armor Object Format
 
@@ -168,10 +170,10 @@ The JSON Objects in the array include the following elements:
 6. `tierable`: Defines whether or not `damage_offset` has a tier apply.
    * This is the required for the config to work.
 7. `blocking_type`: Defines the Blocking Type to apply to weapons of this Weapon Type. Must already be registered. (Blocking Types added through config will be registered at this point)
-8. `has_sword_enchants`: Allows for every item of this Weapon Type to be enchanted with every sword enchantment if true.
+8. `has_sword_enchants`: Allows for every item of this Weapon Type to be enchanted with every sword enchantment if true. ***NOTE: Removed in 1.21***
 9. `armor_piercing`: Defines the percentage, as a decimal, of which items of this type will pierce through armor.
 10. `can_sweep`: Defines whether or not items belonging to this weapon type can sweep without needing Sweeping Edge.
-11. `sword_enchants_from_enchanting`: Defines whether or not items belonging to this weapon type can gain sword enchants through enchanting.
+11. `sword_enchants_from_enchanting`: Defines whether or not items belonging to this weapon type can gain sword enchants through enchanting. ***NOTE: Removed in 1.21***
 
 ### Blocking Types
 
