@@ -19,7 +19,7 @@ The JSON format for this config is as the following:
         "armor_piercing": 0.6,
         "can_sweep": true,
         "weapon_type": "axe"
-      }
+      },
       "stack_size": 1,
       "cooldown": {
         "seconds": 0.1
@@ -28,7 +28,7 @@ The JSON format for this config is as the following:
         "blocking_type": "sword",
         "damage_protection": 65,
         "block_knockback_resistance": 0.1
-      }
+      },
       "enchantable": {
         "value": 20
       },
@@ -39,7 +39,7 @@ The JSON format for this config is as the following:
         "armor": 8,
         "armor_toughness": 1,
         "armor_knockback_resistance": 0.05
-      }
+      },
       "tool_tag": "#foo:bar",
       "item_attribute_modifiers": [
           {
