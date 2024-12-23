@@ -301,6 +301,7 @@ Alternatively, rather than using the single-line formula, you can instead have t
     "armor_protection": "div[min(P,max(div[P/5],mul[P*sub{1-div[mul[2*D]/add{mul[7*T]+max(mul[4*P],30)}]}]))/min(mul[25*max(div[P/20],1)],add{add{P+div[P/8]}+2.5})]",
     "enchantment_protection": "pow<0.945^E>"
   }
+```
 
 ## Default Config
 
