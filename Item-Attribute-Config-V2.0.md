@@ -164,9 +164,9 @@ The JSON Objects in the array include the following elements:
 2. `tag`: Either this or `name` must be present for a valid config entry, must be a valid item tag.
    * This is the only required element for the config to work.
    * Can be a JSON Array containing the names of multiple tags, for all items in each tag, this will apply.
-3. `weapon_information`: See [Weapon Information](https://github.com/Alexandra-Myers/Combatify/wiki/Item-Attribute-Config#weapon-information) for details.
-4. `blocking_information`: See [Blocking Information](https://github.com/Alexandra-Myers/Combatify/wiki/Item-Attribute-Config#blocking-information) for details.
-5. `armor_information`: See [Armor Information](https://github.com/Alexandra-Myers/Combatify/wiki/Item-Attribute-Config#armor-information) for details.
+3. `weapon_information`: See [Weapon Information](https://github.com/Alexandra-Myers/Combatify/wiki/Item-Attribute-Config-V2.0#weapon-information) for details.
+4. `blocking_information`: See [Blocking Information](https://github.com/Alexandra-Myers/Combatify/wiki/Item-Attribute-Config-V2.0#blocking-information) for details.
+5. `armor_information`: See [Armor Information](https://github.com/Alexandra-Myers/Combatify/wiki/Item-Attribute-Config-V2.0#armor-information) for details.
 6. `stack_size`: Defines the default stack size for an item.
 7. `cooldown`: Defines the default `minecraft:use_cooldown` component for the item.
 8. `enchantable`: Defines the default `minecraft:enchantable` component for the item.
@@ -199,8 +199,8 @@ Controls aspects connected to an item's ability to block attacks.
 #### Armor Information
 
 Controls certain aspects that are either controlled by equipment slots, or are directly connected to armor.
-1. `durability`: Defines the durability of an item. Can be represented as an integer or as a JSON Object formatted on the [Armor Object Format](https://github.com/Alexandra-Myers/Combatify/wiki/Item-Attribute-Config#armor-object-format).
-2. `armor`: Defines the armor value of an item. Can be represented as an integer or as a JSON Object formatted on the [Armor Object Format](https://github.com/Alexandra-Myers/Combatify/wiki/Item-Attribute-Config#armor-object-format).
+1. `durability`: Defines the durability of an item. Can be represented as an integer or as a JSON Object formatted on the [Armor Object Format](https://github.com/Alexandra-Myers/Combatify/wiki/Item-Attribute-Config-V2.0#armor-object-format).
+2. `armor`: Defines the armor value of an item. Can be represented as an integer or as a JSON Object formatted on the [Armor Object Format](https://github.com/Alexandra-Myers/Combatify/wiki/Item-Attribute-Config-V2.0#armor-object-format).
 3. `armor_toughness`: Defines the armor toughness of an item.
 4. `armor_knockback_resistance`: Defines the knockback resistance of an item. Must be between 0 and 1.
 
