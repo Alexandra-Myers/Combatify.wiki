@@ -46,8 +46,8 @@ The JSON Objects in the array include the following elements:
 2. `tag`: Either this or `name` must be present for a valid config entry, must be a valid item tag.
    * This is the only required element for the config to work.
    * Can be a JSON Array containing the names of multiple tags, for all items in each tag, this will apply.
-3. `charged_reach`: Defines the reach gained in a charged hit. (200% charge)
-4. `use_seconds`: Defines the use duration of an item, or for how many seconds it can be used.
+3. `use_seconds`: Defines the use duration of an item, or for how many seconds it can be used.
+3. `cooldown_seconds`: Defines the use cooldown of an item, or for how many seconds it will be put on cooldown for after it is used (1.21.1 ONLY).
 
 ### Entities
 
