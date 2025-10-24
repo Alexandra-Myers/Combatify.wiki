@@ -11,8 +11,8 @@ The JSON format for this config is as the following:
   "items": [
     {
       "name": "foo:real_item",
-      "charged_reach": 1,
-      "use_seconds": 5
+      "use_seconds": 5,
+      "cooldown_seconds": 1
     }
   ],
   "entities": [
