@@ -1,0 +1,223 @@
+# Combatify Items config and you
+
+The Combatify Items config is located in config/combatify-items.json and is used to configure stack size, attack damage, attack speed, attack reach, and attack charged reach.
+
+## The Format
+
+The JSON format for this config is as the following:
+
+```json
+{
+  "items": [
+    {
+      "name": "foo:real_item",
+      "damage": 2,
+      "speed": 3,
+      "reach": 3,
+      "charged_reach": 1,
+      "stack_size": 1,
+      "cooldown": 2,
+      "cooldown_after": true,
+      "weapon_type": "axe",
+      "blocking_type": "sword",
+      "base_protection": 0,
+      "protection_factor": 65,
+      "block_knockback_resistance": 0.1,
+      "enchantment_level": 20,
+      "is_enchantable": true,
+      "has_sword_enchants": true,
+      "use_duration": 100,
+      "armor_piercing": 0.6
+    },
+    {
+      "name": [
+        "foo:also_real_item",
+        "foo:fake_item"
+      ],
+      "weapon_type": "sword"
+    }
+  ],
+  "weapon_types": [
+    {
+      "name": "sword",
+      "damage_offset": 3,
+      "speed": 3.5,
+      "reach": 4,
+      "charged_reach": 0.5
+      "tierable": true,
+      "blocking_type": "foo",
+      "has_sword_enchants": false,
+      "armor_piercing": 0.1
+    }
+  ],
+  "blocking_types": [
+    {
+      "name": "foo",
+      "class": "net.atlas.combatify.util.TestBlockingType",
+      "require_full_charge": false,
+      "is_tool": true,
+      "can_block_hit": false,
+      "can_crouch_block": true,
+      "can_be_disabled": false,
+      "default_kb_mechanics": false,
+      "requires_sword_blocking": false
+    }
+  ]
+}
+```
+
+### Items
+
+The JSON Array `items` is required, but it can be empty.
+The JSON Objects in the array include the following elements:
+1. `name`: Required for a valid config option, cannot be `minecraft:air` but can be any other value so long as it is a valid resource location for an item. (including modded items) 
+   * This is the only required element for the config to work.
+   * Can be a JSON Array containing the names of multiple items, for these items all of the changes made here will apply. Example: making 10 items all have a weapon type of sword.
+2. `damage`: Defines the total attack damage dealt by the item.
+3. `speed`: Defines the total attack speed of the item.
+4. `reach`: Defines the fast hit reach of the item.
+5. `charged_reach`: Defines the reach gained in a charged hit. (200% charge)
+6. `weapon_type`: Defines the Weapon Type used by the item, as of yet only ones which exist by default can be used. (Not case-sensitive, can be SWORD, LONGSWORD, AXE, PICKAXE, HOE, SHOVEL, KNIFE, or TRIDENT)
+7. `blocking_type`: Defines the Blocking Type used by the item. Must already be registered. (Blocking Types added through config will be registered at this point)
+8. `cooldown`: Defines the cooldown of the item, will apply no matter what.
+   * Cannot be used on its own.
+9. `cooldown_after`: Defines whether the cooldown will apply upon item use or after the item is released.
+   * Required if `cooldown` was modified, unused if cooldown is not applied.
+10. `base_protection`: Defines the base amount of damage taken off of attacks, provided the item can block. This applies after the protection factor is applied.
+11. `protection_factor`: Defines the factor by which damage will be reduced from an attack, provided the item can block. This is in the form of a percentage from 0-100.
+12. `block_knockback_resistance`: Defines the knockback resistance of an item provided it can defend from attacks. Must be between 0 and 1.
+13. `enchantment_level`: Defines the power with which an item can be enchanted. For example, Netherite items have 15, while Gold has 25.
+14. `is_enchantable`: Defines if the item can be enchanted. If enchantment_level is not set and the item does not already have an enchantment level, the default enchantment level is 14.
+15. `has_sword_enchants`: Allows for an item to be enchanted with every sword enchantment if true.
+16. `use_duration`: Defines the use duration of an item, or for how many ticks it can be used.
+17. `armor_piercing`: Defines the percentage, as a decimal, of which an item will pierce through armour.
+ 
+### Weapon Types
+
+The JSON Array `weapon_types` is required, but it can be empty.
+The JSON Objects in the array include the following elements:
+1. `name`: Identifies what weapon type is being customized, can be the name of any valid Weapon Type. (Not case-sensitive, can be SWORD, LONGSWORD, AXE, PICKAXE, HOE, SHOVEL, KNIFE, or TRIDENT)
+   * This is the required for the config to work.
+2. `damage_offset`: The offset of damage which this weapon will deal, added onto the damage bonus from the item's tier. (if applicable)
+3. `speed`: Attack Speed of all weapons of this type.
+4. `reach`: Attack Reach of all weapons of this type.
+5. `charged_reach`: Charged Reach Bonus for all weapons of this type.
+6. `tierable`: Defines whether or not `damage_offset` has a tier apply.
+   * This is the required for the config to work.
+7. `blocking_type`: Defines the Blocking Type to apply to weapons of this Weapon Type. Must already be registered. (Blocking Types added through config will be registered at this point)
+8. `has_sword_enchants`: Allows for every item of this Weapon Type to be enchanted with every sword enchantment if true.
+9. `armor_piercing`: Defines the percentage, as a decimal, of which items of this type will pierce through armour.
+
+### Blocking Types
+
+The JSON Array `blocking_types` is required, but it can be empty.
+The JSON Objects in the array include the following elements:
+1. `name`: Identifies what blocking type is being added / edited. CANNOT BE "empty" OR "blank". (Not case-sensitive)
+   * This is the required for the config to work.
+2. `class`: The binary name of the class this Blocking Type inherits the function of. Must extend BlockingType but the functionality is yours to choose.
+   * This is required if you are adding a Blocking Type that does not already exist.
+3. `require_full_charge`: Whether this Blocking Type will require a charge if the config for that is enabled.
+4. `is_tool`: Whether this Blocking Type will be considered a tool. Triggers the sword blocking animation and affects opponent knockback.
+5. `can_block_hit`: Whether this Blocking Type can attack blocks while guarding.
+6. `can_crouch_block`: Whether this Blocking Type will let you crouch-block.
+7. `can_be_disabled`: Whether this Blocking Type can be disabled.
+8. `default_kb_mechanics`: Whether this Blocking Type will have the standard Knockback Resistance functionality (adding it onto the base Knockback Resistance) or will instead only apply if the Knockback Resistance granted is greater than the Knockback Resistance you have already.
+9. `requires_sword_blocking`: Whether this Blocking Type will require Sword Blocking to be enabled to show its stats.
+
+## Default Config
+
+```json
+{
+  "items": [
+    {
+      "name": [
+        "minecraft:snowball",
+        "minecraft:egg"
+      ],
+      "cooldown": 4,
+      "cooldown_after": false
+    },
+    {
+      "name": "minecraft:snowball",
+      "stack_size": 64
+    },
+    {
+      "name": [
+        "minecraft:mushroom_stew",
+        "minecraft:rabbit_stew",
+        "minecraft:beetroot_soup",
+        "minecraft:suspicious_stew",
+        "minecraft:potion",
+        "minecraft:splash_potion",
+        "minecraft:lingering_potion",
+        "minecraft:milk_bucket",
+        "minecraft:honey_bottle"
+      ],
+      "use_duration": 20
+    },
+    {
+      "name": "minecraft:potion",
+      "stack_size": 16
+    }
+  ],
+  "weapon_types": [
+
+  ],
+  "blocking_types": [
+
+  ]
+}
+```
+This is the default config, as it will be when you first launch the mod.
+* This can be modified if you want to, but ideally configurations should keep these as is.
+
+## Recommended Configs
+
+These are configs which I suggest using for casual players, but due to the nature of this config being very versatile, no one config will be perfect for everyone, and these are simply as a basis for changes I recommend using. Feel free to mix and match as you like.
+```json
+{
+  "items": [
+    {
+      "name": [
+        "minecraft:snowball",
+        "minecraft:egg"
+      ],
+      "cooldown": 4,
+      "cooldown_after": false
+    },
+    {
+      "name": "minecraft:snowball",
+      "stack_size": 64
+    },
+    {
+      "name": [
+        "minecraft:mushroom_stew",
+        "minecraft:rabbit_stew",
+        "minecraft:beetroot_soup",
+        "minecraft:suspicious_stew",
+        "minecraft:potion",
+        "minecraft:splash_potion",
+        "minecraft:lingering_potion",
+        "minecraft:milk_bucket",
+        "minecraft:honey_bottle"
+      ],
+      "use_duration": 20
+    },
+    {
+      "name": "minecraft:potion",
+      "stack_size": 16
+    }
+  ],
+  "weapon_types": [
+    {
+      "name": "hoe",
+      "tierable": true,
+      "has_sword_enchants": true
+    }
+  ],
+  "blocking_types": [
+
+  ]
+}
+```
+This particular config simply adds sword enchantments to the hoe. Nothing else. This is something which befits the hoe's nature as a weapon in this combat system, and matches the same being true for the axe by default.
