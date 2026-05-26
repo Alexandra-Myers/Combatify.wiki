@@ -1,5 +1,5 @@
 # Combatify Items config and you
-The Combatify Items config is located in config/combatify/combatify-items.json and is used to configure stack size, attack damage, attack speed, attack reach, and attack charged reach.
+The Combatify Items config is located in `config/combatify/combatify-items.json` and is used to configure stack size, attack damage, attack speed, attack reach, and attack charged reach.
 ## The Format
 The JSON format for this config is as the following:
 ```json
